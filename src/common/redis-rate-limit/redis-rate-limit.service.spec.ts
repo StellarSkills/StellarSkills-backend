@@ -106,7 +106,8 @@ function buildService(configValues: Record<string, unknown> = {}) {
   } as unknown as ConfigService;
 
   const svc = new RedisRateLimitService(config);
-  // Inject fake Redis instead of opening a real connection.
+  // Dispose of the constructor's client before replacing it with the fake.
+  svc.redis.disconnect();
   (svc as any).redis = new FakeRedis();
   return svc;
 }

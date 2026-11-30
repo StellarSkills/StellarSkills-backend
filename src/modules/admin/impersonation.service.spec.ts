@@ -24,6 +24,9 @@ const mockPrisma = {
   user: {
     findUnique: jest.fn(),
   },
+  adminAuditLog: {
+    create: jest.fn().mockResolvedValue({}),
+  },
 };
 
 const mockJwtService = {

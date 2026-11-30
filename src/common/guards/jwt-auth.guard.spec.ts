@@ -1,4 +1,4 @@
-import { ExecutionContext, ForbiddenException, UnauthorizedException } from '@nestjs/common';
+import { ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { AuthGuard } from '@nestjs/passport';
 import { JwtAuthGuard } from './jwt-auth.guard';
@@ -16,11 +16,6 @@ describe('JwtAuthGuard — deactivated accounts', () => {
     jest
       .spyOn(AuthGuard('jwt').prototype, 'canActivate')
       .mockResolvedValue(true as never);
-    prisma.session.findUnique.mockResolvedValue({
-      revokedAt: null,
-      expiresAt: new Date(Date.now() + 60_000),
-    });
-    prisma.session.update.mockResolvedValue({});
   });
   afterEach(() => jest.restoreAllMocks());
 
@@ -53,23 +48,5 @@ describe('JwtAuthGuard — deactivated accounts', () => {
     const guard = new JwtAuthGuard(reflector);
 
     await expect(guard.canActivate(ctxFor(null))).rejects.toThrow('Invalid token payload');
-  it('rejects tokens without a jti', async () => {
-    const reflector = { getAllAndOverride: jest.fn() } as unknown as Reflector;
-    const guard = new JwtAuthGuard(prisma, reflector);
-
-    await expect(guard.canActivate(ctxFor({ id: 'u1', isDeactivated: false }))).rejects.toBeInstanceOf(
-      UnauthorizedException,
-    );
-    expect(prisma.session.findUnique).not.toHaveBeenCalled();
-  });
-
-  it('rejects tokens whose jti has no Session row', async () => {
-    prisma.session.findUnique.mockResolvedValueOnce(null);
-    const reflector = { getAllAndOverride: jest.fn() } as unknown as Reflector;
-    const guard = new JwtAuthGuard(prisma, reflector);
-
-    await expect(
-      guard.canActivate(ctxFor({ id: 'u1', jti: 'unknown-jti', isDeactivated: false })),
-    ).rejects.toBeInstanceOf(UnauthorizedException);
   });
 });

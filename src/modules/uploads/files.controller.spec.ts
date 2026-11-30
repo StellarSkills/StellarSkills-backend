@@ -15,6 +15,7 @@ import { UploadsService } from './uploads.service';
 import { VirusScanService } from './virus-scan.service';
 import { VideoTranscodeService } from './video-transcode.service';
 import { VideoThumbnailService } from './video-thumbnail.service';
+import { LocalStorageDriver, STORAGE_DRIVER } from './storage';
 
 jest.mock('clamscan', () => jest.fn());
 
@@ -23,6 +24,7 @@ describe('FilesController', () => {
   let cdn: CdnService;
   let uploadDir: string;
   let res: { set: jest.Mock };
+  let openStreams: Array<NodeJS.ReadableStream & { destroy(): void; closed?: boolean; once: any }>;
 
   const writeUpload = (relativePath: string, content: string | Buffer) => {
     const fullPath = path.join(uploadDir, relativePath);
@@ -40,6 +42,7 @@ describe('FilesController', () => {
   };
 
   beforeEach(async () => {
+    openStreams = [];
     uploadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'stellarskills-uploads-'));
     const configValues: Record<string, string | number> = {
       UPLOAD_DIR: uploadDir,
@@ -66,6 +69,11 @@ describe('FilesController', () => {
         { provide: VideoTranscodeService, useValue: { validateVideoFormat: jest.fn() } },
         { provide: VideoThumbnailService, useValue: { extractThumbnail: jest.fn() } },
         {
+          provide: STORAGE_DRIVER,
+          useFactory: (config: ConfigService) => new LocalStorageDriver(config),
+          inject: [ConfigService],
+        },
+        {
           provide: require('../../common/prisma/prisma.service').PrismaService,
           useValue: {},
         },
@@ -77,14 +85,29 @@ describe('FilesController', () => {
     res = { set: jest.fn() };
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    await Promise.all(
+      openStreams.map((stream) =>
+        stream.closed ? undefined : new Promise((resolve) => stream.once('close', resolve)),
+      ),
+    );
     fs.rmSync(uploadDir, { recursive: true, force: true });
   });
 
-  it('serves public files inline with safe headers', () => {
+  const closeStream = (file: StreamableFile) => {
+    const stream = file.getStream() as NodeJS.ReadableStream & {
+      destroy(): void;
+      closed?: boolean;
+      once: any;
+    };
+    openStreams.push(stream);
+    stream.destroy();
+  };
+
+  it('serves public files inline with safe headers', async () => {
     writeUpload('courses/c1/thumb.png', Buffer.from([0x89, 0x50, 0x4e, 0x47]));
 
-    const file = controller.serveFile('courses/c1/thumb.png', undefined, undefined, res as any);
+    const file = await controller.serveFile('courses/c1/thumb.png', undefined, undefined, res as any);
 
     expect(file).toBeInstanceOf(StreamableFile);
     expect(file.options.type).toBe('image/png');
@@ -96,29 +119,29 @@ describe('FilesController', () => {
         'Content-Security-Policy': "default-src 'none'; sandbox",
       }),
     );
-    file.getStream().destroy();
+    closeStream(file);
   });
 
-  it('serves unknown types as an octet-stream attachment', () => {
+  it('serves unknown types as an octet-stream attachment', async () => {
     writeUpload('resources/page.html', '<script>alert(1)</script>');
 
-    const file = controller.serveFile('resources/page.html', undefined, undefined, res as any);
+    const file = await controller.serveFile('resources/page.html', undefined, undefined, res as any);
 
     expect(file.options.type).toBe('application/octet-stream');
     expect(file.options.disposition).toBe('attachment; filename="page.html"');
-    file.getStream().destroy();
+    closeStream(file);
   });
 
-  it('returns 404 for missing files', () => {
-    expect(() =>
+  it('returns 404 for missing files', async () => {
+    await expect(
       controller.serveFile('courses/missing.png', undefined, undefined, res as any),
-    ).toThrow(NotFoundException);
+    ).rejects.toThrow(NotFoundException);
   });
 
-  it('rejects path traversal outside the upload directory', () => {
-    expect(() =>
+  it('rejects path traversal outside the upload directory', async () => {
+    await expect(
       controller.serveFile('../../etc/passwd', undefined, undefined, res as any),
-    ).toThrow(BadRequestException);
+    ).rejects.toThrow(BadRequestException);
   });
 
   describe('private files', () => {
@@ -126,35 +149,35 @@ describe('FilesController', () => {
       writeUpload('kyc/kyc-inst-1.pdf', '%PDF-1.7');
     });
 
-    it('never serves kyc/ files without a signature', () => {
-      expect(() =>
+    it('never serves kyc/ files without a signature', async () => {
+      await expect(
         controller.serveFile('kyc/kyc-inst-1.pdf', undefined, undefined, res as any),
-      ).toThrow(ForbiddenException);
+      ).rejects.toThrow(ForbiddenException);
     });
 
-    it('blocks kyc/ access smuggled through a relative path', () => {
-      expect(() =>
+    it('blocks kyc/ access smuggled through a relative path', async () => {
+      await expect(
         controller.serveFile('courses/../kyc/kyc-inst-1.pdf', undefined, undefined, res as any),
-      ).toThrow(ForbiddenException);
+      ).rejects.toThrow(ForbiddenException);
     });
 
-    it('rejects an invalid signature', () => {
+    it('rejects an invalid signature', async () => {
       const { expires } = signedQuery('/uploads/kyc/kyc-inst-1.pdf');
 
-      expect(() =>
+      await expect(
         controller.serveFile('kyc/kyc-inst-1.pdf', expires, 'deadbeef', res as any),
-      ).toThrow(ForbiddenException);
+      ).rejects.toThrow(ForbiddenException);
     });
 
-    it('rejects a signature issued for a different file', () => {
+    it('rejects a signature issued for a different file', async () => {
       const { expires, signature } = signedQuery('/uploads/kyc/other.pdf');
 
-      expect(() =>
+      await expect(
         controller.serveFile('kyc/kyc-inst-1.pdf', expires, signature, res as any),
-      ).toThrow(ForbiddenException);
+      ).rejects.toThrow(ForbiddenException);
     });
 
-    it('rejects an expired signature', () => {
+    it('rejects an expired signature', async () => {
       const { expires, signature } = (() => {
         const { cdnUrl } = cdn.generateCdnUrl('/uploads/kyc/kyc-inst-1.pdf', {
           visibility: 'private',
@@ -167,22 +190,22 @@ describe('FilesController', () => {
         };
       })();
 
-      expect(() =>
+      await expect(
         controller.serveFile('kyc/kyc-inst-1.pdf', expires, signature, res as any),
-      ).toThrow(ForbiddenException);
+      ).rejects.toThrow(ForbiddenException);
     });
 
-    it('serves kyc/ files with a valid signature and no caching', () => {
+    it('serves kyc/ files with a valid signature and no caching', async () => {
       const { expires, signature } = signedQuery('/uploads/kyc/kyc-inst-1.pdf');
 
-      const file = controller.serveFile('kyc/kyc-inst-1.pdf', expires, signature, res as any);
+      const file = await controller.serveFile('kyc/kyc-inst-1.pdf', expires, signature, res as any);
 
       expect(file).toBeInstanceOf(StreamableFile);
       expect(file.options.type).toBe('application/pdf');
       expect(res.set).toHaveBeenCalledWith(
         expect.objectContaining({ 'Cache-Control': 'private, no-store' }),
       );
-      file.getStream().destroy();
+      closeStream(file);
     });
   });
 });

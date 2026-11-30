@@ -40,10 +40,10 @@ jobs:
         run: npm run lint
 
       - name: Run tests with coverage thresholds
-        run: npm run test:cov
+        run: npm run test:cov -- --forceExit
 
       - name: Run tests without coverage
-        run: npm test
+        run: npm test -- --forceExit
 
       - name: Upload coverage report
         if: always()

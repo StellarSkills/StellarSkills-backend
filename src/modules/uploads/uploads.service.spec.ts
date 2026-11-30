@@ -7,6 +7,7 @@ import { UploadsService, isPrivateUploadPath } from './uploads.service';
 import { VirusScanService } from './virus-scan.service';
 import { VideoTranscodeService } from './video-transcode.service';
 import { VideoThumbnailService } from './video-thumbnail.service';
+import { STORAGE_DRIVER } from './storage';
 
 jest.mock('clamscan', () => {
   return jest.fn().mockImplementation(() => {
@@ -81,6 +82,17 @@ describe('UploadsService (CDN integration)', () => {
           provide: require('./video-thumbnail.service').VideoThumbnailService,
           useValue: {
             extractThumbnail: jest.fn().mockResolvedValue({}),
+          },
+        },
+        {
+          provide: STORAGE_DRIVER,
+          useValue: {
+            writeFile: jest.fn().mockResolvedValue(undefined),
+            readFile: jest.fn().mockResolvedValue(null),
+            fileExists: jest.fn().mockResolvedValue(false),
+            getFileSize: jest.fn().mockResolvedValue(null),
+            getSignedUrl: jest.fn().mockResolvedValue(null),
+            getPublicUrl: jest.fn(),
           },
         },
         {

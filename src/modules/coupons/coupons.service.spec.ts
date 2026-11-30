@@ -51,6 +51,9 @@ describe('CouponsService (Issue #145) — Validation of expiresAt and discount b
     enrollment: {
       findUnique: jest.fn(),
     },
+    adminAuditLog: {
+      create: jest.fn(),
+    },
     $transaction: jest.fn(),
   };
 

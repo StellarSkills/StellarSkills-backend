@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { AuditLogService } from './audit-log.service';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { AuditAction, AuditTargetType } from '@prisma/client';
+import { DistributedLockService } from '../../common/scheduling/distributed-lock.service';
 
 describe('AuditLogService', () => {
   let service: AuditLogService;
@@ -28,6 +29,10 @@ describe('AuditLogService', () => {
         AuditLogService,
         { provide: PrismaService, useValue: mockPrisma },
         { provide: ConfigService, useValue: mockConfig },
+        {
+          provide: DistributedLockService,
+          useValue: { withLock: jest.fn((_name, _ttl, callback) => callback()) },
+        },
       ],
     }).compile();
 

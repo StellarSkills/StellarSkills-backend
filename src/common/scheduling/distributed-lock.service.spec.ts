@@ -38,9 +38,9 @@ describe('DistributedLockService', () => {
       expect(redisMock.set).toHaveBeenCalledWith(
         'stellarskills:lock:test-lock',
         expect.stringContaining('instance:'),
-        'NX',
         'PX',
         5000,
+        'NX',
       );
     });
 
@@ -53,9 +53,9 @@ describe('DistributedLockService', () => {
       expect(redisMock.set).toHaveBeenCalledWith(
         'stellarskills:lock:test-lock',
         expect.stringContaining('instance:'),
-        'NX',
         'PX',
         5000,
+        'NX',
       );
     });
 
@@ -172,13 +172,7 @@ describe('DistributedLockService', () => {
       const mockFn1 = jest.fn().mockImplementation(() => new Promise(r => setTimeout(r, 100)));
       const mockFn2 = jest.fn().mockResolvedValue('second');
 
-      redisMock.set.mockImplementation((key, value, nx, px, ttl) => {
-        // First call succeeds, second call fails
-        if (!mockFn1.mock.calls.length) {
-          return Promise.resolve('OK');
-        }
-        return Promise.resolve(null);
-      });
+      redisMock.set.mockResolvedValueOnce('OK' as any).mockResolvedValueOnce(null);
       redisMock.del.mockResolvedValue(1);
 
       // Start first lock (will acquire it)

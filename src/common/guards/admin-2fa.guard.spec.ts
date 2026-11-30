@@ -189,7 +189,7 @@ describe('Admin2faGuard', () => {
         twoFactorEnabled: false,
       };
 
-      const context = createMockExecutionContext(user);
+      const context = createMockExecutionContext(user, true);
       guard.canActivate(context);
 
       expect(reflector.getAllAndOverride).toHaveBeenCalledWith(
