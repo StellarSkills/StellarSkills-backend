@@ -133,7 +133,7 @@ describeDatabase('Auth record purge (PostgreSQL)', () => {
       data: { userId, jti: randomUUID(), expiresAt: old },
     });
     await prisma.$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext('hamplard:auth-record-purge'))::text`;
+      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext('stellarskills:auth-record-purge'))::text`;
       await expect(service.purgeExpiredRecords()).resolves.toBeNull();
       expect(await prisma.session.count({ where: { userId } })).toBe(1);
     });

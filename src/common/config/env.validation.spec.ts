@@ -5,14 +5,14 @@ describe('Environment Validation', () => {
     const raw = {
       NODE_ENV: 'development',
       PORT: '3000',
-      DATABASE_URL: 'postgresql://localhost:5432/hamplard_db',
+      DATABASE_URL: 'postgresql://localhost:5432/stellarskills_db',
     };
 
     const validated = validate(raw);
     expect(validated.NODE_ENV).toBe(Environment.Development);
     expect(validated.PORT).toBe(3000);
     expect(typeof validated.PORT).toBe('number');
-    expect(validated.DATABASE_URL).toBe('postgresql://localhost:5432/hamplard_db');
+    expect(validated.DATABASE_URL).toBe('postgresql://localhost:5432/stellarskills_db');
   });
 
   it('correctly converts boolean and numeric env strings', () => {
@@ -67,9 +67,9 @@ describe('Environment Validation', () => {
       NODE_ENV: 'production',
       JWT_SECRET: 'super-secure-production-secret-1234567890',
       JWT_REFRESH_SECRET: 'super-secure-production-refresh-secret-1234567890',
-      DATABASE_URL: 'postgresql://prod_user:prod_pass@db.hamplard.com:5432/hamplard_prod',
+      DATABASE_URL: 'postgresql://prod_user:prod_pass@db.stellarskills.com:5432/stellarskills_prod',
       STELLAR_RPC_URL: 'https://soroban-rpc.mainnet.stellar.org',
-      HAMPLARD_CONTRACT_ID: 'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+      STELLARSKILLS_CONTRACT_ID: 'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
     };
 
     const validated = validate(raw);

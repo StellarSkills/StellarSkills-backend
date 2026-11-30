@@ -237,7 +237,7 @@ export class InvoicesService {
   /** Seller details printed on every invoice, from config (issue #334). */
   private getPlatformDetails() {
     return {
-      name: this.config?.get<string>('PLATFORM_NAME') || 'Hamplard',
+      name: this.config?.get<string>('PLATFORM_NAME') || 'StellarSkills',
       address: this.config?.get<string>('PLATFORM_ADDRESS') || null,
       taxId: this.config?.get<string>('PLATFORM_TAX_ID') || null,
     };

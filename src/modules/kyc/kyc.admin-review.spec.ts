@@ -67,10 +67,10 @@ describe('KYC admin review — signed document URLs (issue #442)', () => {
 
   beforeEach(async () => {
     openStreams = [];
-    uploadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hamplard-kyc-'));
+    uploadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'stellarskills-kyc-'));
     const config: Record<string, string | number> = {
       UPLOAD_DIR: uploadDir,
-      CDN_BASE_URL: 'https://cdn.hamplard.com',
+      CDN_BASE_URL: 'https://cdn.stellarskills.com',
       CDN_ORIGIN_BASE_URL: 'http://localhost:3000/api/v1',
       CDN_SIGNING_SECRET: 'test-secret',
       CDN_SIGNED_URL_TTL_SECONDS: 3600,
@@ -145,7 +145,7 @@ describe('KYC admin review — signed document URLs (issue #442)', () => {
   };
 
   const expectSignedFor = (url: string, originPath: string) => {
-    expect(url.startsWith(`https://cdn.hamplard.com${originPath}?expires=`)).toBe(true);
+    expect(url.startsWith(`https://cdn.stellarskills.com${originPath}?expires=`)).toBe(true);
     expect(cdn.validateSignedUrl(url)).toMatchObject({ valid: true, path: originPath });
   };
 

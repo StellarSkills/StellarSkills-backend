@@ -795,7 +795,7 @@ describe('LessonsService (Ownership & IDOR Protection)', () => {
         module: { course: { id: 'c1' } },
       });
       mockCdn.signLessonMediaUrl.mockReturnValue({
-        url: 'https://cdn.hamplard.com/uploads/courses/c1/lessons/lesson-1/video.mp4?expires=1&signature=abc',
+        url: 'https://cdn.stellarskills.com/uploads/courses/c1/lessons/lesson-1/video.mp4?expires=1&signature=abc',
         expiresAt: '2026-11-24T10:05:00.000Z',
       });
 

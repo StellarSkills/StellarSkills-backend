@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the implementation of 4 critical security and reliability improvements to the Hamplard backend.
+This document describes the implementation of 4 critical security and reliability improvements to the StellarSkills backend.
 
 ## Branch
 

@@ -14,7 +14,7 @@ describe('StellarService.onModuleInit', () => {
     const service = createService({
       STELLAR_NETWORK: 'testnet',
       STELLAR_RPC_URL: 'http://localhost:8000',
-      HAMPLARD_CONTRACT_ID: 'CONTRACT',
+      STELLARSKILLS_CONTRACT_ID: 'CONTRACT',
     });
 
     await expect(service.onModuleInit()).resolves.toBeUndefined();
@@ -25,7 +25,7 @@ describe('StellarService.onModuleInit', () => {
     const service = createService({
       STELLAR_NETWORK: 'standalone',
       STELLAR_RPC_URL: 'http://stellar-node:8000',
-      HAMPLARD_CONTRACT_ID: 'CONTRACT',
+      STELLARSKILLS_CONTRACT_ID: 'CONTRACT',
     });
 
     await expect(service.onModuleInit()).resolves.toBeUndefined();
@@ -36,7 +36,7 @@ describe('StellarService.onModuleInit', () => {
     const service = createService({
       STELLAR_NETWORK: 'mainnet',
       STELLAR_RPC_URL: 'http://localhost:8000',
-      HAMPLARD_CONTRACT_ID: 'CONTRACT',
+      STELLARSKILLS_CONTRACT_ID: 'CONTRACT',
     });
 
     await expect(service.onModuleInit()).rejects.toThrow(/not allowed for the Stellar mainnet/);
@@ -46,16 +46,16 @@ describe('StellarService.onModuleInit', () => {
     const service = createService({
       STELLAR_NETWORK: 'testnet',
       STELLAR_RPC_URL: 'http://rpc.example.com',
-      HAMPLARD_CONTRACT_ID: 'CONTRACT',
+      STELLARSKILLS_CONTRACT_ID: 'CONTRACT',
     });
 
     await expect(service.onModuleInit()).rejects.toThrow(/only allowed for localhost or the standalone network/);
   });
 
   it.each([
-    [{ STELLAR_NETWORK: 'typo', STELLAR_RPC_URL: 'https://rpc.example.com', HAMPLARD_CONTRACT_ID: 'CONTRACT' }, /Invalid STELLAR_NETWORK/],
-    [{ STELLAR_NETWORK: 'testnet', HAMPLARD_CONTRACT_ID: 'CONTRACT' }, /STELLAR_RPC_URL is required/],
-    [{ STELLAR_NETWORK: 'testnet', STELLAR_RPC_URL: 'https://rpc.example.com' }, /HAMPLARD_CONTRACT_ID is required/],
+    [{ STELLAR_NETWORK: 'typo', STELLAR_RPC_URL: 'https://rpc.example.com', STELLARSKILLS_CONTRACT_ID: 'CONTRACT' }, /Invalid STELLAR_NETWORK/],
+    [{ STELLAR_NETWORK: 'testnet', STELLARSKILLS_CONTRACT_ID: 'CONTRACT' }, /STELLAR_RPC_URL is required/],
+    [{ STELLAR_NETWORK: 'testnet', STELLAR_RPC_URL: 'https://rpc.example.com' }, /STELLARSKILLS_CONTRACT_ID is required/],
   ])('fails fast for invalid or missing configuration', async (config, error) => {
     const service = createService(config);
     await expect(service.onModuleInit()).rejects.toThrow(error);

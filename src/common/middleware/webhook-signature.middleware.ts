@@ -21,7 +21,7 @@ import { getNumberConfig } from '../config/env.util';
 
 /** Header names checked in order of preference. */
 const SIGNATURE_HEADERS = [
-  'x-webhook-signature',     // Hamplard default / generic providers
+  'x-webhook-signature',     // StellarSkills default / generic providers
   'x-hub-signature-256',     // GitHub / Meta
   'stripe-signature',        // Stripe (prefix format differs — handled below)
 ] as const;

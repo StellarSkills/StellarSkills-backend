@@ -36,7 +36,7 @@ describe('DistributedLockService', () => {
 
       expect(result).toBe(true);
       expect(redisMock.set).toHaveBeenCalledWith(
-        'hamplard:lock:test-lock',
+        'stellarskills:lock:test-lock',
         expect.stringContaining('instance:'),
         'NX',
         'PX',
@@ -51,7 +51,7 @@ describe('DistributedLockService', () => {
 
       expect(result).toBe(false);
       expect(redisMock.set).toHaveBeenCalledWith(
-        'hamplard:lock:test-lock',
+        'stellarskills:lock:test-lock',
         expect.stringContaining('instance:'),
         'NX',
         'PX',
@@ -82,14 +82,14 @@ describe('DistributedLockService', () => {
 
       await service.releaseLock('test-lock');
 
-      expect(redisMock.del).toHaveBeenCalledWith('hamplard:lock:test-lock');
+      expect(redisMock.del).toHaveBeenCalledWith('stellarskills:lock:test-lock');
     });
 
     it('should handle non-existent lock gracefully', async () => {
       redisMock.del.mockResolvedValue(0);
 
       await expect(service.releaseLock('test-lock')).resolves.not.toThrow();
-      expect(redisMock.del).toHaveBeenCalledWith('hamplard:lock:test-lock');
+      expect(redisMock.del).toHaveBeenCalledWith('stellarskills:lock:test-lock');
     });
 
     it('should throw error if lock name is empty', async () => {

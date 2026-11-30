@@ -68,7 +68,7 @@ export class CdnService {
     private readonly prisma: PrismaService,
   ) {
     this.cdnBaseUrl = this.stripTrailingSlash(
-      this.config.get<string>('CDN_BASE_URL', 'https://cdn.hamplard.com'),
+      this.config.get<string>('CDN_BASE_URL', 'https://cdn.stellarskills.com'),
     );
     // Stored files are served by FilesController under the API prefix
     // (e.g. http://localhost:3000/api/v1/uploads/...).
@@ -81,7 +81,7 @@ export class CdnService {
     );
     this.signingSecret = this.config.get<string>(
       'CDN_SIGNING_SECRET',
-      'hamplard-cdn-dev-secret',
+      'stellarskills-cdn-dev-secret',
     );
     this.defaultSignedTtl = this.config.get<number>(
       'CDN_SIGNED_URL_TTL_SECONDS',

@@ -40,10 +40,10 @@ describe('FilesController', () => {
   };
 
   beforeEach(async () => {
-    uploadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hamplard-uploads-'));
+    uploadDir = fs.mkdtempSync(path.join(os.tmpdir(), 'stellarskills-uploads-'));
     const configValues: Record<string, string | number> = {
       UPLOAD_DIR: uploadDir,
-      CDN_BASE_URL: 'https://cdn.hamplard.com',
+      CDN_BASE_URL: 'https://cdn.stellarskills.com',
       CDN_ORIGIN_BASE_URL: 'http://localhost:3000/api/v1',
       CDN_SIGNING_SECRET: 'test-secret',
       CDN_SIGNED_URL_TTL_SECONDS: 3600,

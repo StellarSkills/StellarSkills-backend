@@ -307,14 +307,14 @@ Monitor locks in Redis:
 
 ```bash
 # List all active locks
-redis-cli KEYS "hamplard:lock:*"
+redis-cli KEYS "stellarskills:lock:*"
 
 # Check lock value (instance PID + timestamp)
-redis-cli GET "hamplard:lock:dashboard-stats-recalc"
+redis-cli GET "stellarskills:lock:dashboard-stats-recalc"
 # Expected format: "instance:12345-1700000000000"
 
 # Check TTL
-redis-cli TTL "hamplard:lock:dashboard-stats-recalc"
+redis-cli TTL "stellarskills:lock:dashboard-stats-recalc"
 # Expected: positive number (seconds remaining)
 ```
 

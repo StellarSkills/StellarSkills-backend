@@ -203,16 +203,16 @@ describe('SubmitAssignmentDto validation (#244)', () => {
 
   it('accepts a valid https URL with optional notes', async () => {
     await expect(
-      validateBody({ submissionUrl: 'https://cdn.hamplard.com/a.jpg', notes: 'done' }),
+      validateBody({ submissionUrl: 'https://cdn.stellarskills.com/a.jpg', notes: 'done' }),
     ).resolves.toBeInstanceOf(SubmitAssignmentDto);
   });
 
   it.each([
     ['a missing URL', {}],
     ['a non-URL string', { submissionUrl: 'not a url' }],
-    ['a URL without protocol', { submissionUrl: 'cdn.hamplard.com/a.jpg' }],
+    ['a URL without protocol', { submissionUrl: 'cdn.stellarskills.com/a.jpg' }],
     ['a javascript: URL', { submissionUrl: 'javascript:alert(1)' }],
-    ['an unknown property', { submissionUrl: 'https://cdn.hamplard.com/a.jpg', grade: 'A' }],
+    ['an unknown property', { submissionUrl: 'https://cdn.stellarskills.com/a.jpg', grade: 'A' }],
   ])('rejects %s with 400', async (_label, body) => {
     await expect(validateBody(body)).rejects.toThrow(BadRequestException);
   });

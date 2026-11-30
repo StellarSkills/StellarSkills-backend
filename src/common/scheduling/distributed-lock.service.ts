@@ -29,7 +29,7 @@ import Redis from 'ioredis';
 @Injectable()
 export class DistributedLockService {
   private readonly logger = new Logger(DistributedLockService.name);
-  private readonly lockKeyPrefix = 'hamplard:lock:';
+  private readonly lockKeyPrefix = 'stellarskills:lock:';
   private readonly lockValuePrefix = 'instance:';
 
   private readonly redis: Redis;

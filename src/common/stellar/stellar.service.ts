@@ -46,7 +46,7 @@ export class StellarService implements OnModuleInit {
   async onModuleInit() {
     const rpcUrl = this.config.get<string>('STELLAR_RPC_URL')?.trim();
     const networkName = this.config.get<string>('STELLAR_NETWORK', StellarNetwork.Testnet);
-    const contractId = this.config.get<string>('HAMPLARD_CONTRACT_ID')?.trim();
+    const contractId = this.config.get<string>('STELLARSKILLS_CONTRACT_ID')?.trim();
 
     if (!isStellarNetwork(networkName)) {
       throw new Error(
@@ -57,7 +57,7 @@ export class StellarService implements OnModuleInit {
       throw new Error('STELLAR_RPC_URL is required');
     }
     if (!contractId) {
-      throw new Error('HAMPLARD_CONTRACT_ID is required');
+      throw new Error('STELLARSKILLS_CONTRACT_ID is required');
     }
 
     let parsedRpcUrl: URL;
@@ -98,7 +98,7 @@ export class StellarService implements OnModuleInit {
     this.networkPassphrase = networkPassphrases[networkName];
 
     this.logger.log(`Stellar connected to ${networkName} (${rpcUrl})`);
-    this.logger.log(`Hamplard contract: ${this.contractId}`);
+    this.logger.log(`StellarSkills contract: ${this.contractId}`);
   }
 
   // ----------------------------------------------------------
@@ -118,7 +118,7 @@ export class StellarService implements OnModuleInit {
   // EVENT FETCHING
   // ----------------------------------------------------------
 
-  /** Fetch one page of Hamplard contract events. A cursor resumes after its event. */
+  /** Fetch one page of StellarSkills contract events. A cursor resumes after its event. */
   async fetchContractEvents(
     startLedger: number,
     cursor?: string,
@@ -247,7 +247,7 @@ export class StellarService implements OnModuleInit {
    * 
    * Validates:
    *  1. Transaction succeeded on-chain
-   *  2. Called the enroll method on Hamplard contract
+   *  2. Called the enroll method on StellarSkills contract
    *  3. Student address matches the caller
    *  4. Course ID matches
    *  5. Amount paid >= course price

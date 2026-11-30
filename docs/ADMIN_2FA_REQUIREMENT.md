@@ -82,7 +82,7 @@ Response:
 ```json
 {
   "secret": "JBSWY3DPEHPK3PXP",
-  "otpauthUrl": "otpauth://totp/Hamplard%20(admin@example.com)?secret=JBSWY3DPEHPK3PXP&issuer=Hamplard",
+  "otpauthUrl": "otpauth://totp/StellarSkills%20(admin@example.com)?secret=JBSWY3DPEHPK3PXP&issuer=StellarSkills",
   "qrCodeDataUrl": "data:image/png;base64,..."
 }
 ```

@@ -56,7 +56,7 @@ export interface CheckpointStatus {
 /**
  * EventsService
  *
- * Polls Stellar RPC every EVENT_POLLING_INTERVAL_MS (default 5s) for Hamplard
+ * Polls Stellar RPC every EVENT_POLLING_INTERVAL_MS (default 5s) for StellarSkills
  * contract events:
  *
  *   - course_registered    → log, backend already has the record from POST /courses

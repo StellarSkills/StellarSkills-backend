@@ -83,7 +83,7 @@ All changes have been successfully implemented to resolve **Issue #293**: "GDPR 
 
 ### Build & Test
 ```bash
-cd /home/edohwares/Desktop/Room/drips/ceejay/Hamplard-backend
+cd /home/edohwares/Desktop/Room/drips/ceejay/StellarSkills-backend
 
 # Build
 npm run build

@@ -133,13 +133,13 @@ Tests: 20 passed, 20 total
 ### Basic Usage
 ```bash
 curl -H "Authorization: Bearer eyJhbGc..." \
-  https://api.hamplard.com/instructors/me/dashboard
+  https://api.stellarskills.com/instructors/me/dashboard
 ```
 
 ### With Date Range
 ```bash
 curl -H "Authorization: Bearer eyJhbGc..." \
-  "https://api.hamplard.com/instructors/me/dashboard?from=2026-01-01T00:00:00Z&to=2026-12-31T23:59:59Z"
+  "https://api.stellarskills.com/instructors/me/dashboard?from=2026-01-01T00:00:00Z&to=2026-12-31T23:59:59Z"
 ```
 
 ### Response Example

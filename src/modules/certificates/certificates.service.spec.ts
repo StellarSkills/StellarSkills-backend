@@ -391,7 +391,7 @@ describe('CertificatesService', () => {
     it('findById() (admin/internal) still loads revokedBy details', async () => {
       mockPrisma.certificate.findUnique.mockResolvedValue({
         ...PUBLIC_ROW,
-        revokedBy: { id: 'admin-1', name: 'Admin', email: 'admin@hamplard.io' },
+        revokedBy: { id: 'admin-1', name: 'Admin', email: 'admin@stellarskills.io' },
       });
 
       await service.findById('CERT-REVOKED');

@@ -1,6 +1,6 @@
-# Contributing to Hamplard Backend
+# Contributing to StellarSkills Backend
 
-Thank you for your interest in contributing to the Hamplard backend! This guide will help you get set up and understand our development workflow.
+Thank you for your interest in contributing to the StellarSkills backend! This guide will help you get set up and understand our development workflow.
 
 ---
 
@@ -50,11 +50,11 @@ Before you begin, ensure you have the following installed:
 
 ```bash
 # Fork the repository on GitHub, then clone your fork
-git clone https://github.com/YOUR_USERNAME/hamplard-backend.git
-cd hamplard-backend
+git clone https://github.com/YOUR_USERNAME/stellarskills-backend.git
+cd stellarskills-backend
 
 # Add the upstream remote
-git remote add upstream https://github.com/hamplard/hamplard-backend.git
+git remote add upstream https://github.com/stellarskills/stellarskills-backend.git
 ```
 
 ### 2. Install Dependencies
@@ -78,7 +78,7 @@ nano .env.local
 ```env
 NODE_ENV=development
 PORT=3000
-DATABASE_URL=postgresql://hamplard:password@localhost:5432/hamplard_db
+DATABASE_URL=postgresql://stellarskills:password@localhost:5432/stellarskills_db
 JWT_SECRET=your-local-jwt-secret
 REDIS_URL=redis://localhost:6379
 STELLAR_NETWORK=testnet
@@ -132,7 +132,7 @@ curl http://localhost:3000/api/v1/health
 ## Project Structure
 
 ```
-hamplard-backend/
+stellarskills-backend/
 ├── prisma/
 │   ├── schema.prisma          # Database schema
 │   ├── migrations/            # Database migrations
@@ -729,8 +729,8 @@ Please note that this project follows a Code of Conduct. By participating, you a
 
 ## License
 
-By contributing to Hamplard Backend, you agree that your contributions will be licensed under the MIT License.
+By contributing to StellarSkills Backend, you agree that your contributions will be licensed under the MIT License.
 
 ---
 
-**Thank you for contributing to Hamplard! 🚀**
+**Thank you for contributing to StellarSkills! 🚀**

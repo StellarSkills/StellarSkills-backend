@@ -1,4 +1,4 @@
-# Hamplard Data Flow Diagrams
+# StellarSkills Data Flow Diagrams
 
 ## Visual Guide to On-Chain/Off-Chain Data Flows
 
@@ -894,7 +894,7 @@ This document provides ASCII diagrams showing how data flows between the fronten
 
 ## Summary
 
-The Hamplard architecture implements a **hybrid consistency model**:
+The StellarSkills architecture implements a **hybrid consistency model**:
 
 - **On-chain (Stellar)**: Immutable financial events (payments, enrollments, certificates)
 - **Off-chain (Backend)**: Mutable derived state (progress, assignments, analytics)

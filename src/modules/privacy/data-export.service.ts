@@ -312,7 +312,7 @@ export class DataExportService {
 
     return {
       jobId: job.id,
-      filename: `hamplard-data-export-${job.id}.json`,
+      filename: `stellarskills-data-export-${job.id}.json`,
       contentType: 'application/json',
       payload: job.payload,
       checksum: job.checksum,
@@ -361,7 +361,7 @@ export class DataExportService {
 
       const exportedAt = new Date().toISOString();
       const payload = {
-        format: 'hamplard-gdpr-data-export',
+        format: 'stellarskills-gdpr-data-export',
         version: 1,
         exportedAt,
         data: {

@@ -15,17 +15,17 @@ async function main() {
   // 1. Users: Admin, Instructor, Students
   console.log('Seeding users...');
   const admin = await prisma.user.upsert({
-    where: { email: 'admin@hamplard.com' },
+    where: { email: 'admin@stellarskills.com' },
     update: {
       role: UserRole.ADMIN,
-      name: 'Hamplard Administrator',
+      name: 'StellarSkills Administrator',
       stellarAddress: 'GDADMINXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
       isVerified: true,
     },
     create: {
       id: '00000000-0000-0000-0000-000000000001',
-      email: 'admin@hamplard.com',
-      name: 'Hamplard Administrator',
+      email: 'admin@stellarskills.com',
+      name: 'StellarSkills Administrator',
       role: UserRole.ADMIN,
       stellarAddress: 'GDADMINXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
       isVerified: true,
@@ -33,7 +33,7 @@ async function main() {
   });
 
   const instructor = await prisma.user.upsert({
-    where: { email: 'instructor@hamplard.com' },
+    where: { email: 'instructor@stellarskills.com' },
     update: {
       role: UserRole.INSTRUCTOR,
       name: 'Sarah Connor',
@@ -43,7 +43,7 @@ async function main() {
     },
     create: {
       id: '00000000-0000-0000-0000-000000000002',
-      email: 'instructor@hamplard.com',
+      email: 'instructor@stellarskills.com',
       name: 'Sarah Connor',
       bio: 'Expert Master Tailor and Fashion Designer with 15+ years of vocational experience.',
       role: UserRole.INSTRUCTOR,
@@ -53,7 +53,7 @@ async function main() {
   });
 
   const student1 = await prisma.user.upsert({
-    where: { email: 'student1@hamplard.com' },
+    where: { email: 'student1@stellarskills.com' },
     update: {
       role: UserRole.STUDENT,
       name: 'John Doe',
@@ -62,7 +62,7 @@ async function main() {
     },
     create: {
       id: '00000000-0000-0000-0000-000000000003',
-      email: 'student1@hamplard.com',
+      email: 'student1@stellarskills.com',
       name: 'John Doe',
       role: UserRole.STUDENT,
       stellarAddress: 'GDSTUDENT1XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',
@@ -71,7 +71,7 @@ async function main() {
   });
 
   const student2 = await prisma.user.upsert({
-    where: { email: 'student2@hamplard.com' },
+    where: { email: 'student2@stellarskills.com' },
     update: {
       role: UserRole.STUDENT,
       name: 'Jane Smith',
@@ -80,7 +80,7 @@ async function main() {
     },
     create: {
       id: '00000000-0000-0000-0000-000000000004',
-      email: 'student2@hamplard.com',
+      email: 'student2@stellarskills.com',
       name: 'Jane Smith',
       role: UserRole.STUDENT,
       stellarAddress: 'GDSTUDENT2XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX',

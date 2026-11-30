@@ -68,7 +68,7 @@ async function bootstrap() {
   }
 
   await app.listen(port);
-  logger.log(`Hamplard API running on http://localhost:${port}/${apiPrefix}`);
+  logger.log(`StellarSkills API running on http://localhost:${port}/${apiPrefix}`);
   logger.log(`Swagger docs at http://localhost:${port}/docs`);
 }
 

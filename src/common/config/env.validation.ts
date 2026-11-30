@@ -84,7 +84,7 @@ export class EnvironmentVariables {
   // Database
   @IsString()
   @IsOptional()
-  DATABASE_URL: string = 'postgresql://hamplard:password@localhost:5432/hamplard_db';
+  DATABASE_URL: string = 'postgresql://stellarskills:password@localhost:5432/stellarskills_db';
 
   // JWT
   @IsString()
@@ -127,7 +127,7 @@ export class EnvironmentVariables {
 
   @IsString()
   @IsOptional()
-  HAMPLARD_CONTRACT_ID?: string;
+  STELLARSKILLS_CONTRACT_ID?: string;
 
   @Type(() => Number)
   @IsInt()
@@ -405,7 +405,7 @@ export class EnvironmentVariables {
 
   @IsString()
   @IsOptional()
-  EMAIL_FROM: string = 'noreply@hamplard.com';
+  EMAIL_FROM: string = 'noreply@stellarskills.com';
 
   // Africa's Talking (SMS)
   @IsString()
@@ -418,7 +418,7 @@ export class EnvironmentVariables {
 
   @IsString()
   @IsOptional()
-  AFRICASTALKING_SENDER_ID: string = 'Hamplard';
+  AFRICASTALKING_SENDER_ID: string = 'StellarSkills';
 
   @IsString()
   @IsOptional()
@@ -524,7 +524,7 @@ export class EnvironmentVariables {
   // Business / Platform / Fraud
   @IsString()
   @IsOptional()
-  PLATFORM_NAME: string = 'Hamplard';
+  PLATFORM_NAME: string = 'StellarSkills';
 
   /** Postal address printed on invoices (issue #334). */
   @IsString()
@@ -664,8 +664,8 @@ export function validate(config: Record<string, unknown>): EnvironmentVariables 
     if (!config.STELLAR_RPC_URL) {
       validationErrors.push('- STELLAR_RPC_URL: must be explicitly provided in production');
     }
-    if (!config.HAMPLARD_CONTRACT_ID) {
-      validationErrors.push('- HAMPLARD_CONTRACT_ID: must be explicitly provided in production');
+    if (!config.STELLARSKILLS_CONTRACT_ID) {
+      validationErrors.push('- STELLARSKILLS_CONTRACT_ID: must be explicitly provided in production');
     }
   }
 

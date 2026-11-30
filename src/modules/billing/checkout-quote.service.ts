@@ -75,7 +75,7 @@ export class CheckoutQuoteService {
     this.secret =
       this.config.get<string>('CHECKOUT_QUOTE_SECRET')
       || this.config.get<string>('JWT_SECRET')
-      || 'hamplard-checkout-quote-dev-secret';
+      || 'stellarskills-checkout-quote-dev-secret';
     this.ttlSeconds = Number(
       this.config.get('CHECKOUT_QUOTE_TTL_SECONDS', DEFAULT_QUOTE_TTL_SECONDS),
     );

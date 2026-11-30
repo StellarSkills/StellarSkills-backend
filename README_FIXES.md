@@ -370,7 +370,7 @@ redis-cli ping
 # Should return: PONG
 
 # Check lock keys
-redis-cli KEYS "hamplard:lock:*"
+redis-cli KEYS "stellarskills:lock:*"
 ```
 
 ### Lock Contention

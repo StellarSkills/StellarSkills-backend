@@ -9,7 +9,7 @@ import {
 
 export class SubmitAssignmentDto {
   @ApiProperty({
-    example: 'https://cdn.hamplard.com/uploads/assignments/garment.jpg',
+    example: 'https://cdn.stellarskills.com/uploads/assignments/garment.jpg',
     description: 'URL of the uploaded submission (http/https only)',
   })
   @IsNotEmpty()

@@ -1,4 +1,4 @@
-# Hamplard Backend Architecture
+# StellarSkills Backend Architecture
 
 ## Table of Contents
 1. [System Overview](#system-overview)
@@ -13,7 +13,7 @@
 
 ## System Overview
 
-Hamplard is a hybrid decentralized learning platform built on **NestJS** with **Stellar blockchain** integration. The architecture follows a **separation of concerns** pattern where:
+StellarSkills is a hybrid decentralized learning platform built on **NestJS** with **Stellar blockchain** integration. The architecture follows a **separation of concerns** pattern where:
 
 - **Off-chain (Backend)**: Manages course content, user progress, assignments, and media
 - **On-chain (Soroban Smart Contract)**: Handles payments, enrollments, and certificate verification
@@ -443,7 +443,7 @@ usdcToStroops(usdc: string | number): bigint     // "1.00" → 10_000_000n
 ```bash
 STELLAR_RPC_URL=https://soroban-testnet.stellar.org
 STELLAR_NETWORK=testnet
-HAMPLARD_CONTRACT_ID=CA...
+STELLARSKILLS_CONTRACT_ID=CA...
 ```
 
 **No Write Operations:**
@@ -802,7 +802,7 @@ Subsequent requests:
 **Storage Backends:**
 1. **AWS S3** (production):
    ```env
-   AWS_S3_BUCKET=hamplard-uploads
+   AWS_S3_BUCKET=stellarskills-uploads
    AWS_REGION=us-east-1
    AWS_ACCESS_KEY_ID=...
    AWS_SECRET_ACCESS_KEY=...
@@ -1014,7 +1014,7 @@ async approveCourse() { ... }
 **Environment Variables (Production):**
 ```bash
 # Database
-DATABASE_URL=postgresql://user:pass@db.internal:5432/hamplard?schema=public
+DATABASE_URL=postgresql://user:pass@db.internal:5432/stellarskills?schema=public
 
 # Redis
 REDIS_HOST=redis.internal
@@ -1024,10 +1024,10 @@ REDIS_PASSWORD=...
 # Stellar
 STELLAR_RPC_URL=https://soroban-mainnet.stellar.org
 STELLAR_NETWORK=mainnet
-HAMPLARD_CONTRACT_ID=CA...
+STELLARSKILLS_CONTRACT_ID=CA...
 
 # AWS
-AWS_S3_BUCKET=hamplard-prod-uploads
+AWS_S3_BUCKET=stellarskills-prod-uploads
 AWS_REGION=us-east-1
 AWS_ACCESS_KEY_ID=...
 AWS_SECRET_ACCESS_KEY=...
@@ -1073,7 +1073,7 @@ Correlation across services via X-Request-ID header
 
 ## Summary
 
-Hamplard's backend implements a **hybrid blockchain architecture** that balances **decentralization** (payment verification, certificate immutability) with **performance** (progress tracking, content delivery).
+StellarSkills's backend implements a **hybrid blockchain architecture** that balances **decentralization** (payment verification, certificate immutability) with **performance** (progress tracking, content delivery).
 
 **Key Design Decisions:**
 

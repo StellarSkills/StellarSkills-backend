@@ -39,7 +39,7 @@ const result = await this.prisma.$transaction(async (tx) => {
 **Changes:**
 - Updated `stellar.service.verifyEnrollmentTransaction()` to comprehensively validate:
   1. Transaction succeeded on-chain
-  2. Called the `enroll` method on Hamplard contract
+  2. Called the `enroll` method on StellarSkills contract
   3. Student address matches caller's wallet
   4. Course ID matches request
   5. Amount paid >= course price

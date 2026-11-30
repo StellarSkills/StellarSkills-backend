@@ -59,8 +59,8 @@ UPLOAD_DIR=./uploads
 
 ```env
 STORAGE_DRIVER=s3
-S3_BUCKET=hamplard-private-uploads
-S3_PUBLIC_BUCKET=hamplard-public-uploads
+S3_BUCKET=stellarskills-private-uploads
+S3_PUBLIC_BUCKET=stellarskills-public-uploads
 S3_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
 S3_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 AWS_REGION=us-east-1
@@ -70,8 +70,8 @@ AWS_REGION=us-east-1
 
 ```env
 STORAGE_DRIVER=s3
-S3_BUCKET=hamplard-private
-S3_PUBLIC_BUCKET=hamplard-public
+S3_BUCKET=stellarskills-private
+S3_PUBLIC_BUCKET=stellarskills-public
 S3_ACCESS_KEY_ID=your-access-key
 S3_SECRET_ACCESS_KEY=your-secret-key
 AWS_REGION=us-east-1
@@ -79,7 +79,7 @@ AWS_REGION=us-east-1
 S3_ENDPOINT=https://sfo3.digitaloceanspaces.com
 S3_FORCE_PATH_STYLE=true
 # Optional: CDN for public files
-S3_CDN_URL=https://cdn.hamplard.com
+S3_CDN_URL=https://cdn.stellarskills.com
 ```
 
 ## Usage

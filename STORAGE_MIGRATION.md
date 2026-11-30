@@ -61,12 +61,12 @@ S3_CDN_URL=https://cdn.yourdomain.com
 Create two buckets in your S3-compatible service:
 
 **Private Bucket** (for KYC, certificates):
-- Name: `hamplard-private-uploads`
+- Name: `stellarskills-private-uploads`
 - Access: Private
 - Block all public access
 
 **Public Bucket** (for course materials):
-- Name: `hamplard-public-uploads`
+- Name: `stellarskills-public-uploads`
 - Access: Public read access
 - Configure CORS if needed
 
@@ -87,8 +87,8 @@ For AWS S3, create an IAM user with the following policy:
         "s3:DeleteObject"
       ],
       "Resource": [
-        "arn:aws:s3:::hamplard-private-uploads/*",
-        "arn:aws:s3:::hamplard-public-uploads/*"
+        "arn:aws:s3:::stellarskills-private-uploads/*",
+        "arn:aws:s3:::stellarskills-public-uploads/*"
       ]
     },
     {
@@ -97,8 +97,8 @@ For AWS S3, create an IAM user with the following policy:
         "s3:ListBucket"
       ],
       "Resource": [
-        "arn:aws:s3:::hamplard-private-uploads",
-        "arn:aws:s3:::hamplard-public-uploads"
+        "arn:aws:s3:::stellarskills-private-uploads",
+        "arn:aws:s3:::stellarskills-public-uploads"
       ]
     }
   ]
@@ -164,15 +164,15 @@ Access MinIO console at http://localhost:9001
 
 Create buckets:
 1. Login with `minioadmin` / `minioadmin`
-2. Create `hamplard-private-uploads` bucket
-3. Create `hamplard-public-uploads` bucket
+2. Create `stellarskills-private-uploads` bucket
+3. Create `stellarskills-public-uploads` bucket
 4. Set public access policy on the public bucket
 
 Configure `.env.local`:
 ```env
 STORAGE_DRIVER=s3
-S3_BUCKET=hamplard-private-uploads
-S3_PUBLIC_BUCKET=hamplard-public-uploads
+S3_BUCKET=stellarskills-private-uploads
+S3_PUBLIC_BUCKET=stellarskills-public-uploads
 S3_ACCESS_KEY_ID=minioadmin
 S3_SECRET_ACCESS_KEY=minioadmin
 AWS_REGION=us-east-1

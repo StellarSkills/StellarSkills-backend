@@ -100,8 +100,8 @@ export class AppConfigService {
     return this.config.get('STELLAR_RPC_URL');
   }
 
-  get hamplardContractId(): string | undefined {
-    return this.config.get('HAMPLARD_CONTRACT_ID');
+  get stellarskillsContractId(): string | undefined {
+    return this.config.get('STELLARSKILLS_CONTRACT_ID');
   }
 
   get eventPollingIntervalMs(): number {
@@ -157,7 +157,7 @@ export class AppConfigService {
   }
 
   get platformName(): string {
-    return this.config.get('PLATFORM_NAME') ?? 'Hamplard';
+    return this.config.get('PLATFORM_NAME') ?? 'StellarSkills';
   }
 
   get platformFeePercent(): number {

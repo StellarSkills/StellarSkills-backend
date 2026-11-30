@@ -6,9 +6,9 @@ import { DocumentBuilder, OpenAPIObject } from '@nestjs/swagger';
  */
 export function buildSwaggerConfig(): Omit<OpenAPIObject, 'paths'> {
   return new DocumentBuilder()
-    .setTitle('Hamplard API')
+    .setTitle('StellarSkills API')
     .setDescription(
-      'Backend API for Hamplard — Africa\'s practical skills online learning platform',
+      'Backend API for StellarSkills — Africa\'s practical skills online learning platform',
     )
     .setVersion('1.0')
     .addBearerAuth()

@@ -249,10 +249,10 @@ If you encounter critical issues:
    docker-compose restart api
    
    # PM2
-   pm2 restart hamplard-api
+   pm2 restart stellarskills-api
    
    # Kubernetes
-   kubectl rollout restart deployment/hamplard-api
+   kubectl rollout restart deployment/stellarskills-api
    ```
 
 3. **Verify**:

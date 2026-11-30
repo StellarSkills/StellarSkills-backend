@@ -40,7 +40,7 @@ describe('UploadsService (CDN integration)', () => {
 
     configValues = {
       UPLOAD_DIR: './uploads',
-      CDN_BASE_URL: 'https://cdn.hamplard.com',
+      CDN_BASE_URL: 'https://cdn.stellarskills.com',
       CDN_ORIGIN_BASE_URL: 'http://localhost:3000',
       CDN_SIGNING_SECRET: 'test-secret',
       CDN_SIGNED_URL_TTL_SECONDS: 3600,
@@ -117,7 +117,7 @@ describe('UploadsService (CDN integration)', () => {
     const result = await service.saveFile(file, 'thumbnails');
 
     expect(result.originUrl).toMatch(/^\/uploads\/thumbnails\//);
-    expect(result.cdnUrl).toMatch(/^https:\/\/cdn\.hamplard\.com\/uploads\/thumbnails\//);
+    expect(result.cdnUrl).toMatch(/^https:\/\/cdn\.stellarskills\.com\/uploads\/thumbnails\//);
     expect(result.url).toBe(result.cdnUrl);
     expect(result.visibility).toBe('public');
   });

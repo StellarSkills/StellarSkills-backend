@@ -45,7 +45,7 @@ export class AuthCleanupService {
       const result = await this.prisma.$transaction(
         async (tx) => {
           const [lock] = await tx.$queryRaw<{ acquired: boolean }[]>`
-          SELECT pg_try_advisory_xact_lock(hashtext('hamplard:auth-record-purge')) AS acquired
+          SELECT pg_try_advisory_xact_lock(hashtext('stellarskills:auth-record-purge')) AS acquired
         `;
           if (!lock.acquired) return null;
 

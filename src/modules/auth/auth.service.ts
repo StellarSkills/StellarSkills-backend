@@ -68,7 +68,7 @@ export class AuthService {
     }
 
     const now = Date.now();
-    const nonce = `hamplard:${stellarAddress}:${now}:${randomBytes(16).toString('hex')}`;
+    const nonce = `stellarskills:${stellarAddress}:${now}:${randomBytes(16).toString('hex')}`;
     const key = this.nonceRedisKey(stellarAddress);
 
     // SET NX EX — only write if no nonce already exists for this address.

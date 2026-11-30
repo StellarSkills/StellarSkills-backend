@@ -11,7 +11,7 @@ describe('CdnService', () => {
   let service: CdnService;
 
   const configMap: Record<string, string | number> = {
-    CDN_BASE_URL: 'https://cdn.hamplard.com',
+    CDN_BASE_URL: 'https://cdn.stellarskills.com',
     CDN_ORIGIN_BASE_URL: 'http://localhost:3000',
     CDN_SIGNING_SECRET: 'test-secret',
     CDN_SIGNED_URL_TTL_SECONDS: 3600,
@@ -75,7 +75,7 @@ describe('CdnService', () => {
       const result = service.generateCdnUrl('/uploads/videos/lesson.mp4');
 
       expect(result.originUrl).toBe('/uploads/videos/lesson.mp4');
-      expect(result.cdnUrl).toBe('https://cdn.hamplard.com/uploads/videos/lesson.mp4');
+      expect(result.cdnUrl).toBe('https://cdn.stellarskills.com/uploads/videos/lesson.mp4');
       expect(result.fallbackUrl).toBe('http://localhost:3000/uploads/videos/lesson.mp4');
       expect(result.visibility).toBe('public');
       expect(result.expiresAt).toBeUndefined();
@@ -87,7 +87,7 @@ describe('CdnService', () => {
         expiresInSeconds: 120,
       });
 
-      expect(result.cdnUrl).toContain('https://cdn.hamplard.com/uploads/kyc/doc.pdf?expires=');
+      expect(result.cdnUrl).toContain('https://cdn.stellarskills.com/uploads/kyc/doc.pdf?expires=');
       expect(result.cdnUrl).toContain('&signature=');
       expect(result.visibility).toBe('private');
       expect(result.expiresAt).toBeDefined();
@@ -153,7 +153,7 @@ describe('CdnService', () => {
       const path = '/uploads/private/old.mp4';
       const signature = (service as any).sign(path, past);
       const url =
-        `https://cdn.hamplard.com${path}?expires=${past}&signature=${signature}`;
+        `https://cdn.stellarskills.com${path}?expires=${past}&signature=${signature}`;
 
       const validation = service.validateSignedUrl(url);
       expect(validation.valid).toBe(false);
@@ -165,7 +165,7 @@ describe('CdnService', () => {
       const path = '/uploads/private/old.mp4';
       const signature = (service as any).sign(path, past);
       const url =
-        `https://cdn.hamplard.com${path}?expires=${past}&signature=${signature}`;
+        `https://cdn.stellarskills.com${path}?expires=${past}&signature=${signature}`;
 
       expect(() => service.assertSignedUrlValid(url)).toThrow(UnauthorizedException);
     });
@@ -173,7 +173,7 @@ describe('CdnService', () => {
     it('throws BadRequestException for invalid signatures', () => {
       const future = Math.floor(Date.now() / 1000) + 600;
       const url =
-        `https://cdn.hamplard.com/uploads/x.mp4?expires=${future}&signature=deadbeef`;
+        `https://cdn.stellarskills.com/uploads/x.mp4?expires=${future}&signature=deadbeef`;
 
       expect(() => service.assertSignedUrlValid(url)).toThrow(BadRequestException);
     });
@@ -196,7 +196,7 @@ describe('CdnService', () => {
     });
 
     it('tracks failed invalidation when purge endpoint errors', async () => {
-      configMap.CDN_PURGE_URL = 'https://cdn.hamplard.com/api/purge';
+      configMap.CDN_PURGE_URL = 'https://cdn.stellarskills.com/api/purge';
       mockedAxios.post.mockRejectedValueOnce(new Error('purge down'));
 
       const module: TestingModule = await Test.createTestingModule({
@@ -233,11 +233,11 @@ describe('CdnService', () => {
       mockedAxios.head.mockResolvedValueOnce({ status: 200 });
 
       const result = await service.resolveWithOriginFallback(
-        'https://cdn.hamplard.com/uploads/v.mp4',
+        'https://cdn.stellarskills.com/uploads/v.mp4',
       );
 
       expect(result).toEqual({
-        url: 'https://cdn.hamplard.com/uploads/v.mp4',
+        url: 'https://cdn.stellarskills.com/uploads/v.mp4',
         source: 'cdn',
       });
     });
@@ -246,7 +246,7 @@ describe('CdnService', () => {
       mockedAxios.head.mockRejectedValueOnce(new Error('timeout'));
 
       const result = await service.resolveWithOriginFallback(
-        'https://cdn.hamplard.com/uploads/v.mp4',
+        'https://cdn.stellarskills.com/uploads/v.mp4',
       );
 
       expect(result).toEqual({
@@ -264,7 +264,7 @@ describe('CdnService', () => {
       const before = Math.floor(Date.now() / 1000);
       const signed = service.signLessonMediaUrl(videoPath)!;
 
-      expect(signed.url).toMatch(/^https:\/\/cdn\.hamplard\.com\/uploads\/courses\/c1\/lessons\/l1\/video\.mp4\?expires=\d+&signature=[0-9a-f]+$/);
+      expect(signed.url).toMatch(/^https:\/\/cdn\.stellarskills\.com\/uploads\/courses\/c1\/lessons\/l1\/video\.mp4\?expires=\d+&signature=[0-9a-f]+$/);
       const expiresAtSec = Math.floor(new Date(signed.expiresAt!).getTime() / 1000);
       expect(expiresAtSec).toBeGreaterThanOrEqual(before + 300);
       expect(expiresAtSec).toBeLessThanOrEqual(before + 301);

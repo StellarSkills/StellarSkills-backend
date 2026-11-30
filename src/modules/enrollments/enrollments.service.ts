@@ -238,7 +238,7 @@ export class EnrollmentsService {
    * Comprehensive payment transaction verification (issue #403).
    * Validates:
    *  1. Transaction succeeded on-chain
-   *  2. Called the enroll method on Hamplard contract
+   *  2. Called the enroll method on StellarSkills contract
    *  3. Student address matches caller's wallet
    *  4. Course ID matches request
    *  5. Amount paid >= expected amount (the checkout quote total when given,

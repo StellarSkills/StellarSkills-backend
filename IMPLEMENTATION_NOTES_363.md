@@ -172,13 +172,13 @@ Counts assignment submissions by status (PENDING, APPROVED, REJECTED) rather tha
 ### Get dashboard for current period
 ```bash
 curl -H "Authorization: Bearer <token>" \
-  https://api.hamplard.com/instructors/me/dashboard
+  https://api.stellarskills.com/instructors/me/dashboard
 ```
 
 ### Get dashboard for specific period
 ```bash
 curl -H "Authorization: Bearer <token>" \
-  "https://api.hamplard.com/instructors/me/dashboard?from=2026-01-01T00:00:00Z&to=2026-12-31T23:59:59Z"
+  "https://api.stellarskills.com/instructors/me/dashboard?from=2026-01-01T00:00:00Z&to=2026-12-31T23:59:59Z"
 ```
 
 ## Implementation Notes for Senior Developers
