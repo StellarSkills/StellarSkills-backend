@@ -30,6 +30,8 @@ jobs:
 
       - name: Validate Prisma schema
         run: npx prisma validate
+        env:
+          DATABASE_URL: postgresql://user:password@localhost:5432/stellarskills?schema=public
 
       - name: Build
         run: npm run build
